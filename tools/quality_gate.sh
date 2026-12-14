@@ -7,4 +7,4 @@ for d in */; do
   [ -f "$d/$d.pde" ] || { echo "FAIL: $d has no $d/$d.pde"; exit 1; }
   echo "sketch ok: $d"
 done
-! git ls-files | grep -q '/build/' || { echo "FAIL: build output is tracked"; exit 1; }
+! git ls-files | grep -Eq '(^|/)build/' || { echo "FAIL: build output is tracked"; exit 1; }
